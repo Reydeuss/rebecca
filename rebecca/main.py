@@ -10,10 +10,10 @@ def main():
         print("No stories fetched.")
         return
 
-    titles = [s['title'] for s in stories]
+    texts = [s['combined_text'] for s in stories]
     print(f"Fetched {len(stories)} stories. Vectorizing...")
 
-    vectors = embed_titles(titles)
+    vectors = embed_titles(texts)
     print("Clustering...")
     labels = cluster_vectors(vectors, eps=0.5, min_samples=2)
 
