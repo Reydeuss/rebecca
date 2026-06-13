@@ -6,6 +6,7 @@ description = "Semantic story clustering for Hacker News using TF‑IDF + DBSCAN
 readme = "README.md"
 license = {text = "BSD-3"}
 dependencies = [
+    "fastembed>=0.8.0",
     "requests>=2.34.2",
     "scikit-learn>=1.9.0",
 ]

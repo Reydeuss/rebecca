@@ -1,10 +1,21 @@
-from sklearn.feature_extraction.text import TfidfVectorizer
-from typing import List
 import numpy as np
+from fastembed import TextEmbedding
+from typing import List
 
-def vectorize_titles(titles: List[str], max_features: int = 500) -> np.ndarray:
-    """Convert titles to TF-IDF vectors."""
+# The model loads once and is reused for all calls
+_model = None
 
-    vectorizer = TfidfVectorizer(stop_words='english', max_features=max_features)
-    tfidf_matrix = vectorizer.fit_transform(titles)
-    return tfidf_matrix
+def get_embedder():
+    global _model
+    if _model is None:
+        # This automatically uses the ONNX version of all-MiniLM-L6-v2[reference:1]
+        _model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    return _model
+
+def embed_titles(titles: List[str]) -> np.ndarray:
+    """Generate dense embeddings for a list of titles."""
+    model = get_embedder()
+    # `embed` returns a generator, we convert it to a list of numpy arrays
+    embeddings: list[np.ndarray] = list(model.embed(titles))
+    # Vertically stack the arrays into a single matrix
+    return np.vstack(embeddings)
