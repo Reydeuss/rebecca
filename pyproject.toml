@@ -2,6 +2,9 @@
 name = "rebecca"
 version = "0.1.0"
 requires-python = ">=3.11"
+description = "Semantic story clustering for Hacker News using TF‑IDF + DBSCAN"
+readme = "README.md"
+license = {text = "BSD-3"}
 dependencies = [
     "requests>=2.34.2",
     "scikit-learn>=1.9.0",
