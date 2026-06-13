@@ -10,7 +10,7 @@ def clean_title(title):
             return title[len(prefix):]
     return title
 
-def fetch_top_stories(limit: int = 200) -> List[Dict]:
+def fetch_top_stories(limit: int = 20) -> List[Dict]:
     """Fetch top story IDs and their details from Hacker News."""
     # Get top story IDs
     resp: Response = requests.get("https://hacker-news.firebaseio.com/v0/topstories.json")
